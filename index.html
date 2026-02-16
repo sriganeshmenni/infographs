@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Engineering Hub - Impact Vision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ios-bg: #000000;
+            --ios-card: #1c1c1e;
+            --ios-card-border: #38383a;
+            --ios-blue: #0a84ff;
+            --ios-green: #30d158;
+            --ios-red: #ff453a;
+            --ios-purple: #bf5af2;
+            --ios-orange: #ff9f0a;
+            --ios-teal: #64d2ff;
+            --text-primary: #ffffff;
+            --text-secondary: #8e8e93;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--ios-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .ios-card {
+            background-color: rgba(28, 28, 30, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ios-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(44, 44, 46, 0.8);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .badge {
+            background: rgba(10, 132, 255, 0.15);
+            color: var(--ios-blue);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        /* Horizontal Bar Animation */
+        @keyframes loadBar {
+            from { width: 0; }
+            to { width: var(--width); }
+        }
+        .progress-bar {
+            animation: loadBar 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            box-shadow: 0 0 10px rgba(48, 209, 88, 0.5);
+        }
+
+        /* Vertical Bar Animation */
+        @keyframes growUp {
+            from { height: 0; }
+            to { height: var(--height); }
+        }
+        .bar-vertical {
+            animation: growUp 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+        <div class="absolute top-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/30 via-black to-black -z-10"></div>
+        
+        <div class="animate-fade-in-up">
+            <div class="badge mb-8">Authorized Academic Network</div>
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-tight">
+                State <br class="md:hidden">Engineering <br><span class="text-blue-500">Hub</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed font-light mb-12">
+                Unifying 300+ Engineering Colleges and 3.5 Lakh Students in Andhra Pradesh into a single, secure, and verified digital ecosystem.
+            </p>
+        </div>
+        
+        <!-- Key Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-5xl mx-auto">
+            <div class="ios-card p-6 text-center">
+                <div class="text-4xl font-bold text-white mb-2">300+</div>
+                <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Colleges</div>
+            </div>
+            <div class="ios-card p-6 text-center">
+                <div class="text-4xl font-bold text-white mb-2">3.5L</div>
+                <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Students</div>
+            </div>
+            <div class="ios-card p-6 text-center border-green-500/30">
+                <div class="text-4xl font-bold text-green-500 mb-2">100%</div>
+                <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Verified IDs</div>
+            </div>
+            <div class="ios-card p-6 text-center border-red-500/30">
+                <div class="text-4xl font-bold text-red-500 mb-2">0%</div>
+                <div class="text-xs text-gray-500 uppercase font-bold tracking-widest">Fake Users</div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 animate-bounce text-gray-600">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- NEW: Impact Analysis (Before & After Graphs) -->
+    <section class="py-24 px-6 max-w-7xl mx-auto border-b border-gray-800">
+        <div class="text-center mb-16">
+            <h2 class="section-title">Before & After Effects</h2>
+            <p class="section-desc">Visualizing the shift from isolation to state-wide unity.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <!-- Graph 1: Information Speed -->
+            <div class="ios-card p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-xl font-bold text-white">Information Velocity</h3>
+                    <i class="fas fa-tachometer-alt text-blue-500 text-xl"></i>
+                </div>
+                
+                <!-- Before -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm text-gray-400 mb-2">
+                        <span>Before: WhatsApp Rumors</span>
+                        <span class="text-red-400">48 Hours (Slow)</span>
+                    </div>
+                    <div class="h-4 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-red-500/30 w-[15%]"></div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div>
+                    <div class="flex justify-between text-sm text-gray-400 mb-2">
+                        <span>After: Hub Broadcast</span>
+                        <span class="text-green-400">&lt; 10 Minutes (Instant)</span>
+                    </div>
+                    <div class="h-4 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-500 w-[95%] progress-bar" style="--width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph 2: Trust & Safety -->
+            <div class="ios-card p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-xl font-bold text-white">Trust Factor</h3>
+                    <i class="fas fa-shield-alt text-green-500 text-xl"></i>
+                </div>
+                
+                <!-- Before -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm text-gray-400 mb-2">
+                        <span>Before: Anonymous Users</span>
+                        <span class="text-red-400">10% Trust</span>
+                    </div>
+                    <div class="h-4 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-red-500/30 w-[10%]"></div>
+                    </div>
+                </div>
+
+                <!-- After -->
+                <div>
+                    <div class="flex justify-between text-sm text-gray-400 mb-2">
+                        <span>After: Verified Roll Nos</span>
+                        <span class="text-green-400">100% Trust</span>
+                    </div>
+                    <div class="h-4 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-500 w-[100%] progress-bar" style="--width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph 3: Resource Reach (Vertical) -->
+            <div class="ios-card p-8 md:col-span-2">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-xl font-bold text-white">Resource Reach (Jobs, Blood, Help)</h3>
+                    <i class="fas fa-chart-bar text-purple-500 text-xl"></i>
+                </div>
+                
+                <div class="flex items-end space-x-8 h-48 px-4 md:px-20">
+                    <!-- Bar 1 -->
+                    <div class="w-1/2 flex flex-col justify-end h-full">
+                        <div class="text-center text-xs text-red-400 mb-3">Before: Single College</div>
+                        <div class="w-full bg-red-500/20 rounded-t-xl relative group h-[10%]">
+                            <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-red-400 font-bold text-lg">5%</span>
+                        </div>
+                        <div class="text-center text-sm text-gray-500 mt-3 font-medium">Local Only</div>
+                    </div>
+
+                    <!-- Bar 2 -->
+                    <div class="w-1/2 flex flex-col justify-end h-full">
+                        <div class="text-center text-xs text-blue-400 mb-3">After: State-Wide Network</div>
+                        <div class="w-full bg-blue-600 rounded-t-xl relative group bar-vertical shadow-[0_0_20px_rgba(37,99,235,0.5)]" style="--height: 95%">
+                            <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-blue-400 font-bold text-lg">95%</span>
+                        </div>
+                        <div class="text-center text-sm text-white mt-3 font-medium">Entire State</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph 4: Connectivity Density -->
+            <div class="ios-card p-8 md:col-span-2 flex flex-col items-center text-center">
+                 <h3 class="text-xl font-bold text-white mb-2">Connectivity Matrix</h3>
+                 <p class="text-gray-400 text-sm mb-8">Connections possible for a single student</p>
+                 
+                 <div class="flex w-full justify-around items-center">
+                    <!-- Isolated Node -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-gray-600 flex items-center justify-center mb-4 opacity-50">
+                            <i class="fas fa-user text-gray-500 text-2xl"></i>
+                        </div>
+                        <span class="text-gray-500 font-bold">~50 Peers</span>
+                        <span class="text-xs text-gray-600">Current State</span>
+                    </div>
+
+                    <div class="h-0.5 bg-gray-700 w-20"></div>
+                    <i class="fas fa-arrow-right text-gray-500"></i>
+                    <div class="h-0.5 bg-gray-700 w-20"></div>
+
+                    <!-- Connected Hub -->
+                    <div class="flex flex-col items-center">
+                         <div class="w-24 h-24 rounded-full bg-blue-500/20 border-2 border-blue-500 flex items-center justify-center mb-4 relative shadow-[0_0_30px_rgba(59,130,246,0.5)]">
+                            <i class="fas fa-users text-blue-400 text-3xl"></i>
+                            <!-- Orbiting Dots -->
+                            <div class="absolute w-full h-full animate-spin duration-3000 rounded-full border border-blue-500/30"></div>
+                        </div>
+                        <span class="text-blue-400 font-bold text-xl">3.5 Lakh+</span>
+                        <span class="text-xs text-gray-400">Potential Connections</span>
+                    </div>
+                 </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Problem vs Vision (Contextual) -->
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- The Problem -->
+            <div class="ios-card p-8 md:p-10 border-red-500/20">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center text-red-500"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-200">The Isolation Problem</h3>
+                </div>
+                <ul class="space-y-6">
+                    <li class="flex gap-4">
+                        <i class="fas fa-times mt-1 text-red-500"></i>
+                        <div>
+                            <strong class="text-white block">Fragmented Communication</strong>
+                            <p class="text-sm text-gray-400">Important circulars get lost in thousands of unofficial WhatsApp groups. Fake news spreads faster than facts.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <i class="fas fa-times mt-1 text-red-500"></i>
+                        <div>
+                            <strong class="text-white block">Siloed Talent</strong>
+                            <p class="text-sm text-gray-400">A student in Aditya has no way to collaborate or seek help from a peer in Pragati.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- The Vision -->
+            <div class="ios-card p-8 md:p-10 border-blue-500/20 bg-blue-900/5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="text-2xl font-bold text-white">The Hub Solution</h3>
+                </div>
+                <ul class="space-y-6">
+                    <li class="flex gap-4">
+                        <i class="fas fa-check mt-1 text-blue-500"></i>
+                        <div>
+                            <strong class="text-white block">Centralized Truth</strong>
+                            <p class="text-sm text-gray-400">One official channel for all 300+ colleges. Notifications come directly from authorized admins.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <i class="fas fa-check mt-1 text-blue-500"></i>
+                        <div>
+                            <strong class="text-white block">State-Wide Unity</strong>
+                            <p class="text-sm text-gray-400">Breaking down walls. A verified student in Surampalem is now connected to the entire AP network.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Solution: 6 Modules (Deep Dive) -->
+    <section class="py-24 bg-gray-900/20 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title">6 Core Modules</h2>
+                <p class="section-desc">A comprehensive suite of tools designed exclusively for the academic community.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Module 1: State Broadcast -->
+                <div class="ios-card p-8">
+                    <div class="feature-icon text-blue-500">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">1. State Broadcast</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                        The official megaphone for the State Board and University Admins. Eliminates the "is this news real?" confusion.
+                    </p>
+                    <ul class="text-sm space-y-2 border-t border-gray-700 pt-4 text-gray-400">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>Exam Time Tables & Rescheduling</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>Fee Reimbursement Updates</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>JNTUK/JNTUA Official Circulars</li>
+                    </ul>
+                </div>
+
+                <!-- Module 2: Placement Hub -->
+                <div class="ios-card p-8">
+                    <div class="feature-icon text-green-500">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">2. Placement Hub</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                        Democratizing job opportunities. A central repository for off-campus drives and referral networks.
+                    </p>
+                    <ul class="text-sm space-y-2 border-t border-gray-700 pt-4 text-gray-400">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span>Real-time Off-Campus Drive Alerts</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span>Senior Interview Experiences</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span>Alumni Referral Requests</li>
+                    </ul>
+                </div>
+
+                <!-- Module 3: Networking -->
+                <div class="ios-card p-8">
+                    <div class="feature-icon text-purple-500">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">3. Skill Networking</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                        Connect based on skills, not just geography. Find the perfect teammate for your next big project.
+                    </p>
+                    <ul class="text-sm space-y-2 border-t border-gray-700 pt-4 text-gray-400">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span>Hackathon Teammate Finder</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span>Cross-College Project Collaboration</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span>Mentor-Mentee Matching</li>
+                    </ul>
+                </div>
+
+                <!-- Module 4: SOS Grid -->
+                <div class="ios-card p-8 border-red-500/20 bg-red-900/5">
+                    <div class="feature-icon text-red-500">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">4. The SOS Grid</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                        A rapid-response emergency layer. When seconds count, the entire student body becomes your support system.
+                    </p>
+                    <ul class="text-sm space-y-2 border-t border-gray-700 pt-4 text-gray-400">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-red-500 rounded-full mr-2"></span>Geo-tagged Blood Donation Requests</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-red-500 rounded-full mr-2"></span>Verified Financial Aid Crowdfunding</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-red-500 rounded-full mr-2"></span>Emergency Transport/Medicine</li>
+                    </ul>
+                </div>
+
+                <!-- Module 5: Forums -->
+                <div class="ios-card p-8">
+                    <div class="feature-icon text-orange-500">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">5. Discussion Forums</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                        Structured, moderated spaces for constructive dialogue on issues that matter to students.
+                    </p>
+                    <ul class="text-sm space-y-2 border-t border-gray-700 pt-4 text-gray-400">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full mr-2"></span>College-Specific Grievances</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full mr-2"></span>GATE/GRE Preparation Groups</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full mr-2"></span>Hostel & Facility Feedback</li>
+                    </ul>
+                </div>
+
+                <!-- Module 6: Secure Chat -->
+                <div class="ios-card p-8">
+                    <div class="feature-icon text-teal-500">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">6. Secure P2P Chat</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                        Identity-locked messaging. Say goodbye to anonymous trolls and hello to professional networking.
+                    </p>
+                    <ul class="text-sm space-y-2 border-t border-gray-700 pt-4 text-gray-400">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-teal-500 rounded-full mr-2"></span>Roll Number Visible on Profile</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-teal-500 rounded-full mr-2"></span>Direct Faculty-Student Line</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-teal-500 rounded-full mr-2"></span>Auto-Block for Harassment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Roadmap -->
+    <section class="py-24 px-6 max-w-5xl mx-auto border-t border-gray-800">
+        <div class="text-center mb-16">
+            <h2 class="section-title">Deployment Strategy</h2>
+            <p class="section-desc">A phased approach to ensure stability, security, and adoption across the state.</p>
+        </div>
+        
+        <div class="space-y-12 relative before:absolute before:left-4 md:before:left-1/2 before:top-0 before:bottom-0 before:w-0.5 before:bg-gray-800 before:-translate-x-1/2">
+            
+            <!-- Step 1 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between md:even:flex-row-reverse group">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-black -translate-x-1/2 z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="md:w-[45%] pl-12 md:pl-0 md:text-right">
+                    <h3 class="text-2xl font-bold text-white mb-2">Phase 1: Integration</h3>
+                    <p class="text-gray-400 text-sm">We partner with college administrations (e.g., Aditya, Pragati) to bridge their student databases with the Hub API. This establishes the "White List" of valid Roll Numbers.</p>
+                </div>
+                <div class="hidden md:block md:w-[45%]"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between md:even:flex-row-reverse group">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-black -translate-x-1/2 z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="hidden md:block md:w-[45%]"></div>
+                <div class="md:w-[45%] pl-12 md:pl-0 text-left">
+                    <h3 class="text-2xl font-bold text-white mb-2">Phase 2: Authentication</h3>
+                    <p class="text-gray-400 text-sm">Students claim their profiles. They enter their Roll Number and verify via OTP sent to their college-registered mobile/email. No external sign-ups allowed.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between md:even:flex-row-reverse group">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-black -translate-x-1/2 z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="md:w-[45%] pl-12 md:pl-0 md:text-right">
+                    <h3 class="text-2xl font-bold text-white mb-2">Phase 3: Activation</h3>
+                    <p class="text-gray-400 text-sm">The 6 Core Modules go live. The SOS Grid is activated, and State Broadcast channels begin transmitting official data.</p>
+                </div>
+                <div class="hidden md:block md:w-[45%]"></div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between md:even:flex-row-reverse group">
+                <div class="absolute left-4 md:left-1/2 w-4 h-4 bg-purple-500 rounded-full border-4 border-black -translate-x-1/2 z-10 group-hover:scale-125 transition-transform"></div>
+                
+                <div class="hidden md:block md:w-[45%]"></div>
+                <div class="md:w-[45%] pl-12 md:pl-0 text-left">
+                    <h3 class="text-2xl font-bold text-white mb-2">Phase 4: Governance</h3>
+                    <p class="text-gray-400 text-sm">Digital elections are held. Students vote for their Campus Leaders. Faculty ratings are enabled to promote accountability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black text-center border-t border-gray-900">
+        <div class="mb-4">
+            <span class="text-2xl font-bold tracking-tight text-white">State Engineering <span class="text-blue-500">Hub</span></span>
+        </div>
+        <p class="text-sm text-gray-500">Authorized • Unified • Secure</p>
+        <div class="mt-8 flex justify-center gap-6 text-gray-600">
+            <i class="fab fa-github hover:text-white transition"></i>
+            <i class="fab fa-twitter hover:text-white transition"></i>
+            <i class="fas fa-globe hover:text-white transition"></i>
+        </div>
+        <p class="text-xs text-gray-700 mt-8">© 2026 State-Wide Initiative. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
